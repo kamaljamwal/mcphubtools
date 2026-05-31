@@ -1,0 +1,832 @@
+time="2026-05-31T12:46:34+05:30" level=warning msg="D:\\Projects\\mcp-tools-hub\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image mcp-tools-hub-web Building 
+ Image mcp-tools-hub-mcp-database Building 
+ Image mcp-tools-hub-mcp-pptx Building 
+ Image mcp-tools-hub-mcp-browser Building 
+ Image mcp-tools-hub-nginx Building 
+ Image mcp-tools-hub-mcp-pdf Building 
+ Image mcp-tools-hub-mcp-excel Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.63kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 486B done
+#2 DONE 0.0s
+
+#3 [mcp-database internal] load build definition from Dockerfile
+#3 transferring dockerfile: 439B done
+#3 DONE 0.0s
+
+#4 [mcp-pdf internal] load build definition from Dockerfile
+#4 transferring dockerfile: 439B done
+#4 DONE 0.1s
+
+#5 [nginx internal] load build definition from Dockerfile
+#5 transferring dockerfile: 93B done
+#5 DONE 0.1s
+
+#6 [mcp-excel internal] load build definition from Dockerfile
+#6 transferring dockerfile: 439B done
+#6 DONE 0.1s
+
+#7 [mcp-pptx internal] load build definition from Dockerfile
+#7 transferring dockerfile: 439B done
+#7 DONE 0.1s
+
+#8 [auth] library/node:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#9 [auth] library/nginx:pull token for registry-1.docker.io
+#9 DONE 0.0s
+
+#10 [mcp-pptx internal] load metadata for docker.io/library/node:22-alpine
+#10 ...
+
+#11 [mcp-browser internal] load build definition from Dockerfile
+#11 transferring dockerfile: 565B done
+#11 DONE 0.1s
+
+#12 [mcp-browser internal] load metadata for mcr.microsoft.com/playwright:v1.49.0-noble
+#12 DONE 0.5s
+
+#13 [nginx internal] load metadata for docker.io/library/nginx:alpine
+#13 ...
+
+#14 [mcp-browser deps 1/4] FROM mcr.microsoft.com/playwright:v1.49.0-noble@sha256:0fc07c73230cb7c376a528d7ffc83c4bdcdcd3fc7efbe54a2eed72b1ec118377
+#14 resolve mcr.microsoft.com/playwright:v1.49.0-noble@sha256:0fc07c73230cb7c376a528d7ffc83c4bdcdcd3fc7efbe54a2eed72b1ec118377 0.0s done
+#14 DONE 0.0s
+
+#15 [mcp-browser deps 2/4] WORKDIR /app
+#15 CACHED
+
+#16 [mcp-browser internal] load .dockerignore
+#16 transferring context: 2B done
+#16 DONE 0.0s
+
+#17 [mcp-browser internal] load build context
+#17 transferring context: 6.42kB done
+#17 DONE 0.1s
+
+#18 [mcp-browser deps 3/4] COPY package.json ./
+#18 DONE 0.0s
+
+#19 [mcp-browser deps 4/4] RUN npm install
+#19 ...
+
+#13 [nginx internal] load metadata for docker.io/library/nginx:alpine
+#13 DONE 1.4s
+
+#20 [nginx internal] load .dockerignore
+#20 transferring context: 2B done
+#20 DONE 0.0s
+
+#21 [nginx internal] load build context
+#21 transferring context: 32B done
+#21 DONE 0.0s
+
+#10 [mcp-pptx internal] load metadata for docker.io/library/node:22-alpine
+#10 DONE 1.5s
+
+#22 [mcp-pdf internal] load .dockerignore
+#22 transferring context: 2B done
+#22 DONE 0.0s
+
+#23 [web internal] load .dockerignore
+#23 transferring context: 65B done
+#23 DONE 0.0s
+
+#24 [mcp-pptx internal] load .dockerignore
+#24 transferring context: 2B done
+#24 DONE 0.1s
+
+#25 [mcp-excel internal] load .dockerignore
+#25 transferring context: 2B done
+#25 DONE 0.0s
+
+#26 [nginx 1/2] FROM docker.io/library/nginx:alpine@sha256:8b1e78743a03dbb2c95171cc58639fef29abc8816598e27fb910ed2e621e589a
+#26 resolve docker.io/library/nginx:alpine@sha256:8b1e78743a03dbb2c95171cc58639fef29abc8816598e27fb910ed2e621e589a 0.0s done
+#26 CACHED
+
+#27 [mcp-database internal] load .dockerignore
+#27 transferring context: 2B done
+#27 DONE 0.1s
+
+#28 [mcp-database deps 1/4] FROM docker.io/library/node:22-alpine@sha256:968df39aedcea65eeb078fb336ed7191baf48f972b4479711397108be0966920
+#28 resolve docker.io/library/node:22-alpine@sha256:968df39aedcea65eeb078fb336ed7191baf48f972b4479711397108be0966920 0.0s done
+#28 DONE 0.0s
+
+#29 [mcp-database deps 2/4] WORKDIR /app
+#29 CACHED
+
+#30 [nginx 2/2] COPY nginx.conf /etc/nginx/nginx.conf
+#30 DONE 0.1s
+
+#31 [mcp-pdf internal] load build context
+#31 transferring context: 152B done
+#31 DONE 0.0s
+
+#32 [nginx] exporting to image
+#32 exporting layers
+#32 ...
+
+#33 [web internal] load build context
+#33 transferring context: 1.33kB done
+#33 DONE 0.1s
+
+#34 [mcp-excel internal] load build context
+#34 transferring context: 152B done
+#34 DONE 0.1s
+
+#35 [mcp-pptx internal] load build context
+#35 transferring context: 152B done
+#35 DONE 0.1s
+
+#36 [mcp-database internal] load build context
+#36 transferring context: 152B done
+#36 DONE 0.1s
+
+#37 [mcp-pdf deps 3/4] COPY package.json ./
+#37 DONE 0.1s
+
+#32 [nginx] exporting to image
+#32 exporting layers 0.2s done
+#32 ...
+
+#38 [web deps 3/4] COPY package.json ./
+#38 DONE 0.2s
+
+#39 [mcp-pptx deps 3/4] COPY package.json ./
+#39 DONE 0.2s
+
+#40 [mcp-excel deps 3/4] COPY package.json ./
+#40 DONE 0.2s
+
+#41 [mcp-database deps 3/4] COPY package.json ./
+#41 DONE 0.2s
+
+#32 [nginx] exporting to image
+#32 exporting manifest sha256:ddc7c8e5d08461cb703cf2c147cc9505d1f8330278c27ab70d927b7c08da8788 0.1s done
+#32 exporting config sha256:69139fe5fccd9ba02a3d46e88ee17f84ab47596c093d93da5b64828619317268
+#32 exporting config sha256:69139fe5fccd9ba02a3d46e88ee17f84ab47596c093d93da5b64828619317268 0.0s done
+#32 exporting attestation manifest sha256:2693e0164cc28d21431d7547eeb344d07bc73c333c59c488c68a58555749f337 0.1s done
+#32 exporting manifest list sha256:ce0ed54dc1c4ad339c13cbedaa7ea71800a4ac8296d49aeda15367566f19f154
+#32 exporting manifest list sha256:ce0ed54dc1c4ad339c13cbedaa7ea71800a4ac8296d49aeda15367566f19f154 0.0s done
+#32 naming to docker.io/library/mcp-tools-hub-nginx:latest done
+#32 unpacking to docker.io/library/mcp-tools-hub-nginx:latest 0.0s done
+#32 DONE 0.6s
+
+#42 [mcp-database deps 4/4] RUN npm install
+#42 ...
+
+#43 [nginx] resolving provenance for metadata file
+#43 DONE 0.0s
+
+#44 [mcp-excel deps 4/4] RUN npm install
+#44 7.283 
+#44 7.283 added 143 packages, and audited 144 packages in 7s
+#44 7.283 
+#44 7.284 33 packages are looking for funding
+#44 7.284   run `npm fund` for details
+#44 7.287 
+#44 7.287 1 high severity vulnerability
+#44 7.287 
+#44 7.287 Some issues need review, and may require choosing
+#44 7.287 a different dependency.
+#44 7.287 
+#44 7.287 Run `npm audit` for details.
+#44 7.289 npm notice
+#44 7.289 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#44 7.289 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#44 7.289 npm notice To update run: npm install -g npm@11.16.0
+#44 7.289 npm notice
+#44 ...
+
+#42 [mcp-database deps 4/4] RUN npm install
+#42 7.280 
+#42 7.280 added 150 packages, and audited 151 packages in 7s
+#42 7.280 
+#42 7.281 33 packages are looking for funding
+#42 7.281   run `npm fund` for details
+#42 7.283 
+#42 7.283 found 0 vulnerabilities
+#42 7.284 npm notice
+#42 7.284 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#42 7.284 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#42 7.284 npm notice To update run: npm install -g npm@11.16.0
+#42 7.284 npm notice
+#42 ...
+
+#44 [mcp-excel deps 4/4] RUN npm install
+#44 DONE 7.7s
+
+#45 [mcp-pptx deps 4/4] RUN npm install
+#45 7.410 
+#45 7.410 added 153 packages, and audited 154 packages in 7s
+#45 7.410 
+#45 7.410 33 packages are looking for funding
+#45 7.410   run `npm fund` for details
+#45 7.412 
+#45 7.412 found 0 vulnerabilities
+#45 7.414 npm notice
+#45 7.414 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#45 7.414 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#45 7.414 npm notice To update run: npm install -g npm@11.16.0
+#45 7.414 npm notice
+#45 DONE 7.7s
+
+#42 [mcp-database deps 4/4] RUN npm install
+#42 DONE 7.7s
+
+#46 [web deps 4/4] RUN npm install
+#46 ...
+
+#47 [mcp-excel builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#47 ...
+
+#48 [mcp-database builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#48 DONE 0.7s
+
+#47 [mcp-excel builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#47 DONE 0.7s
+
+#49 [mcp-pptx builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#49 DONE 0.7s
+
+#50 [mcp-pptx builder 4/5] COPY . .
+#50 ...
+
+#51 [mcp-database builder 4/5] COPY . .
+#51 DONE 0.2s
+
+#52 [mcp-excel builder 4/5] COPY . .
+#52 DONE 0.2s
+
+#50 [mcp-pptx builder 4/5] COPY . .
+#50 DONE 0.2s
+
+#53 [mcp-pptx builder 5/5] RUN npm run build
+#53 ...
+
+#54 [mcp-pdf deps 4/4] RUN npm install
+#54 9.660 
+#54 9.660 added 142 packages, and audited 143 packages in 9s
+#54 9.660 
+#54 9.660 35 packages are looking for funding
+#54 9.660   run `npm fund` for details
+#54 9.662 
+#54 9.662 found 0 vulnerabilities
+#54 9.664 npm notice
+#54 9.664 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#54 9.664 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#54 9.664 npm notice To update run: npm install -g npm@11.16.0
+#54 9.664 npm notice
+#54 DONE 9.8s
+
+#55 [mcp-excel builder 5/5] RUN npm run build
+#55 0.862 
+#55 0.862 > mcp-excel@1.0.0 build
+#55 0.862 > tsc
+#55 0.862 
+#55 ...
+
+#56 [mcp-pdf builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#56 DONE 1.0s
+
+#57 [mcp-pdf builder 4/5] COPY . .
+#57 DONE 0.1s
+
+#58 [mcp-database builder 5/5] RUN npm run build
+#58 0.881 
+#58 0.881 > mcp-database@1.0.0 build
+#58 0.881 > tsc
+#58 0.881 
+#58 2.931 npm notice
+#58 2.931 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#58 2.931 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#58 2.931 npm notice To update run: npm install -g npm@11.16.0
+#58 2.931 npm notice
+#58 ...
+
+#55 [mcp-excel builder 5/5] RUN npm run build
+#55 2.929 npm notice
+#55 2.929 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#55 2.929 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#55 2.929 npm notice To update run: npm install -g npm@11.16.0
+#55 2.929 npm notice
+#55 DONE 3.0s
+
+#58 [mcp-database builder 5/5] RUN npm run build
+#58 DONE 3.1s
+
+#53 [mcp-pptx builder 5/5] RUN npm run build
+#53 0.864 
+#53 0.864 > mcp-pptx@1.0.0 build
+#53 0.864 > tsc
+#53 0.864 
+#53 2.943 npm notice
+#53 2.943 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#53 2.943 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#53 2.943 npm notice To update run: npm install -g npm@11.16.0
+#53 2.943 npm notice
+#53 DONE 3.2s
+
+#59 [mcp-pdf builder 5/5] RUN npm run build
+#59 0.691 
+#59 0.691 > mcp-pdf@1.0.0 build
+#59 0.691 > tsc
+#59 0.691 
+#59 ...
+
+#60 [mcp-database runner 3/4] COPY --from=builder /app/dist ./dist
+#60 DONE 0.1s
+
+#61 [mcp-excel runner 3/4] COPY --from=builder /app/dist ./dist
+#61 DONE 0.1s
+
+#62 [mcp-pptx runner 3/4] COPY --from=builder /app/dist ./dist
+#62 DONE 0.1s
+
+#63 [mcp-pptx runner 4/4] COPY --from=builder /app/node_modules ./node_modules
+#63 ...
+
+#64 [mcp-excel runner 4/4] COPY --from=builder /app/node_modules ./node_modules
+#64 DONE 0.6s
+
+#65 [mcp-database runner 4/4] COPY --from=builder /app/node_modules ./node_modules
+#65 DONE 0.6s
+
+#63 [mcp-pptx runner 4/4] COPY --from=builder /app/node_modules ./node_modules
+#63 DONE 0.5s
+
+#66 [mcp-pptx] exporting to image
+#66 exporting layers
+#66 ...
+
+#59 [mcp-pdf builder 5/5] RUN npm run build
+#59 2.247 npm notice
+#59 2.247 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#59 2.247 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#59 2.247 npm notice To update run: npm install -g npm@11.16.0
+#59 2.247 npm notice
+#59 DONE 2.3s
+
+#67 [mcp-database] exporting to image
+#67 ...
+
+#68 [mcp-pdf runner 3/4] COPY --from=builder /app/dist ./dist
+#68 DONE 0.0s
+
+#69 [mcp-pdf runner 4/4] COPY --from=builder /app/node_modules ./node_modules
+#69 DONE 0.7s
+
+#70 [mcp-excel] exporting to image
+#70 exporting layers 2.1s done
+#70 exporting manifest sha256:00a252c1babd0b152343bc9012c0aab38b258afa69405a8d914be126c69718fa 0.0s done
+#70 exporting config sha256:674dfa3bafa18d0779999ac908e0e9a2f34a36f7e567fd1521276b2d4afa4a45
+#70 exporting config sha256:674dfa3bafa18d0779999ac908e0e9a2f34a36f7e567fd1521276b2d4afa4a45 0.0s done
+#70 exporting attestation manifest sha256:ba975295c1ae0174d786c4a33f463804984cbdaa9cc8cfa94048a98b2e46f0dd
+#70 exporting attestation manifest sha256:ba975295c1ae0174d786c4a33f463804984cbdaa9cc8cfa94048a98b2e46f0dd 0.1s done
+#70 exporting manifest list sha256:abe9b40f9f9496eac4d6310e887dfc0bce203a62e7c92c74e984b8b25423981e 0.0s done
+#70 naming to docker.io/library/mcp-tools-hub-mcp-excel:latest done
+#70 unpacking to docker.io/library/mcp-tools-hub-mcp-excel:latest
+#70 ...
+
+#67 [mcp-database] exporting to image
+#67 exporting layers 1.8s done
+#67 exporting manifest sha256:1ad3944227c7e984103c07415dc4662356bdd0fa0da7a4efd71bd5ba6c769ff4 0.0s done
+#67 exporting config sha256:8c4e9ae1e7a62693144dce5533c2908bfc4862ff01fc3c416567b13b6ab4d3bd 0.0s done
+#67 exporting attestation manifest sha256:98dce5d9263fd50850bbd0404333efa2f4331bbecd8f512ac9b2d7ff2f2a91ca 0.1s done
+#67 exporting manifest list sha256:7a48c0b4d767ce5ca729312582e5f24af74bcd91340e87e1dc004a2ceadcdb09 0.1s done
+#67 naming to docker.io/library/mcp-tools-hub-mcp-database:latest 0.0s done
+#67 unpacking to docker.io/library/mcp-tools-hub-mcp-database:latest 0.8s done
+#67 DONE 3.0s
+
+#66 [mcp-pptx] exporting to image
+#66 exporting layers 1.9s done
+#66 exporting manifest sha256:b8d656f2f90911d30f1be92c2b5ee7c10d066d14f292179bf567c15a7b91a63a 0.1s done
+#66 exporting config sha256:13995b2d06e88718ebd872d821615a2de1f49732e44b84042a3e1d80798a1c46 0.0s done
+#66 exporting attestation manifest sha256:63fa719cfbf18d558528c7d754f578bdf1c4bf0f87b13158ba047330dfb2352d 0.1s done
+#66 exporting manifest list sha256:030950c575d187e74b0f59c95829075467b312ca045bb53ee3c705cf16f7e8be 0.0s done
+#66 naming to docker.io/library/mcp-tools-hub-mcp-pptx:latest 0.0s done
+#66 unpacking to docker.io/library/mcp-tools-hub-mcp-pptx:latest 0.9s done
+#66 DONE 3.2s
+
+#70 [mcp-excel] exporting to image
+#70 unpacking to docker.io/library/mcp-tools-hub-mcp-excel:latest 0.8s done
+#70 DONE 3.2s
+
+#71 [mcp-database] resolving provenance for metadata file
+#71 DONE 0.1s
+
+#72 [mcp-pptx] resolving provenance for metadata file
+#72 DONE 0.1s
+
+#73 [mcp-pdf] exporting to image
+#73 ...
+
+#74 [mcp-excel] resolving provenance for metadata file
+#74 DONE 0.0s
+
+#19 [mcp-browser deps 4/4] RUN npm install
+#19 ...
+
+#73 [mcp-pdf] exporting to image
+#73 exporting layers 4.1s done
+#73 exporting manifest sha256:727a9c286b4688479542d092a27aa2eb283af01bd07e5dba2bd7d3ac33733635 0.0s done
+#73 exporting config sha256:fbab12b3fd754aba60cc896ee8868533280bc497509429885da42890929d1c8f 0.0s done
+#73 exporting attestation manifest sha256:e02bb6862d73d258bba859907ae143e4b6436ae02faac2b2ef4a96e493c6ed91 0.0s done
+#73 exporting manifest list sha256:3e95711320d5dd1b8c5f81fb14025cf5acc5f2496af3b8c48d6dea8b17b8cef8 0.0s done
+#73 naming to docker.io/library/mcp-tools-hub-mcp-pdf:latest
+#73 naming to docker.io/library/mcp-tools-hub-mcp-pdf:latest done
+#73 unpacking to docker.io/library/mcp-tools-hub-mcp-pdf:latest
+#73 unpacking to docker.io/library/mcp-tools-hub-mcp-pdf:latest 1.0s done
+#73 DONE 5.3s
+
+#75 [mcp-pdf] resolving provenance for metadata file
+#75 DONE 0.0s
+
+#46 [web deps 4/4] RUN npm install
+#46 24.64 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+#46 33.50 
+#46 33.50 added 430 packages, and audited 431 packages in 33s
+#46 33.50 
+#46 33.50 133 packages are looking for funding
+#46 33.50   run `npm fund` for details
+#46 33.52 
+#46 33.52 2 moderate severity vulnerabilities
+#46 33.52 
+#46 33.52 To address all issues (including breaking changes), run:
+#46 33.52   npm audit fix --force
+#46 33.52 
+#46 33.52 Run `npm audit` for details.
+#46 33.52 npm notice
+#46 33.52 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#46 33.52 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#46 33.52 npm notice To update run: npm install -g npm@11.16.0
+#46 33.52 npm notice
+#46 DONE 33.9s
+
+#19 [mcp-browser deps 4/4] RUN npm install
+#19 ...
+
+#76 [web builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#76 DONE 2.4s
+
+#19 [mcp-browser deps 4/4] RUN npm install
+#19 ...
+
+#77 [web builder 4/5] COPY . .
+#77 DONE 0.1s
+
+#78 [web builder 5/5] RUN npm run build
+#78 0.508 
+#78 0.508 > mcp-tools-hub-web@1.0.0 build
+#78 0.508 > next build
+#78 0.508 
+#78 1.188 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+#78 1.188 This information is used to shape Next.js' roadmap and prioritize features.
+#78 1.188 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#78 1.188 https://nextjs.org/telemetry
+#78 1.188 
+#78 1.278    ▲ Next.js 15.5.18
+#78 1.278 
+#78 1.341    Creating an optimized production build ...
+#78 12.35  ✓ Compiled successfully in 8.9s
+#78 12.36    Linting and checking validity of types ...
+#78 15.48    Collecting page data ...
+#78 17.01    Generating static pages (0/7) ...
+#78 17.43    Generating static pages (1/7) 
+#78 17.69    Generating static pages (3/7) 
+#78 17.69    Generating static pages (5/7) 
+#78 17.69  ✓ Generating static pages (7/7)
+#78 18.28    Finalizing page optimization ...
+#78 18.28    Collecting build traces ...
+#78 33.24 
+#78 33.24 Route (app)                                 Size  First Load JS
+#78 33.24 ┌ ○ /                                    54.8 kB         157 kB
+#78 33.24 ├ ○ /_not-found                            991 B         103 kB
+#78 33.24 ├ ƒ /api/chat                              131 B         102 kB
+#78 33.24 ├ ƒ /api/providers                         131 B         102 kB
+#78 33.24 └ ƒ /api/upload                            131 B         102 kB
+#78 33.24 + First Load JS shared by all             102 kB
+#78 33.24   ├ chunks/255-4f84124391a7dac4.js       46.2 kB
+#78 33.24   ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+#78 33.24   └ other shared chunks (total)           1.9 kB
+#78 33.24 
+#78 33.24 
+#78 33.24 ○  (Static)   prerendered as static content
+#78 33.24 ƒ  (Dynamic)  server-rendered on demand
+#78 33.24 
+#78 33.28 npm notice
+#78 33.28 npm notice New major version of npm available! 10.9.8 -> 11.16.0
+#78 33.28 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#78 33.28 npm notice To update run: npm install -g npm@11.16.0
+#78 33.28 npm notice
+#78 DONE 33.4s
+
+#19 [mcp-browser deps 4/4] RUN npm install
+#19 ...
+
+#79 [web runner 3/5] COPY --from=builder /app/.next/standalone ./
+#79 DONE 0.3s
+
+#19 [mcp-browser deps 4/4] RUN npm install
+#19 ...
+
+#80 [web runner 4/5] COPY --from=builder /app/.next/static ./.next/static
+#80 DONE 0.1s
+
+#81 [web runner 5/5] COPY --from=builder /app/public ./public
+#81 DONE 0.1s
+
+#82 [web] exporting to image
+#82 exporting layers
+#82 exporting layers 1.7s done
+#82 exporting manifest sha256:8a23e9c75fb33a301f717ec6f8d5147233f65d16a44a0f990368cd2a5bf6af14 0.0s done
+#82 exporting config sha256:57b3fac63922a146162048b5dd85d2a8579b14fb3a8775f4bf19c576c18ae226 0.0s done
+#82 exporting attestation manifest sha256:fa1dc16d84e8097a3852219365956998ef068407dbf8ca1e230816ef8d69190e 0.0s done
+#82 exporting manifest list sha256:3c968598f99b10909851b8ef9d814f4fbe8a9dfab59a7b37bcaf3ad680cab8b1 0.0s done
+#82 naming to docker.io/library/mcp-tools-hub-web:latest
+#82 naming to docker.io/library/mcp-tools-hub-web:latest done
+#82 unpacking to docker.io/library/mcp-tools-hub-web:latest
+#82 unpacking to docker.io/library/mcp-tools-hub-web:latest 0.5s done
+#82 DONE 2.4s
+
+#83 [web] resolving provenance for metadata file
+#83 DONE 0.0s
+
+#19 [mcp-browser deps 4/4] RUN npm install
+#19 3096.8 
+#19 3096.8 added 137 packages, and audited 138 packages in 52m
+#19 3096.8 
+#19 3096.8 34 packages are looking for funding
+#19 3096.8   run `npm fund` for details
+#19 3096.8 
+#19 3096.8 found 0 vulnerabilities
+#19 3096.8 npm notice
+#19 3096.8 npm notice New major version of npm available! 10.9.0 -> 11.16.0
+#19 3096.8 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#19 3096.8 npm notice To update run: npm install -g npm@11.16.0
+#19 3096.8 npm notice
+#19 DONE 3097.1s
+
+#84 [mcp-browser builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#84 DONE 0.5s
+
+#85 [mcp-browser builder 4/5] COPY . .
+#85 DONE 0.1s
+
+#86 [mcp-browser builder 5/5] RUN npx tsc
+#86 1.984 npm notice
+#86 1.984 npm notice New major version of npm available! 10.9.0 -> 11.16.0
+#86 1.984 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#86 1.984 npm notice To update run: npm install -g npm@11.16.0
+#86 1.984 npm notice
+#86 DONE 2.0s
+
+#87 [mcp-browser runner 3/5] COPY --from=builder /app/dist ./dist
+#87 DONE 0.0s
+
+#88 [mcp-browser runner 4/5] COPY --from=builder /app/node_modules ./node_modules
+#88 DONE 0.4s
+
+#89 [mcp-browser runner 5/5] RUN npx playwright install chromium --with-deps
+#89 0.846 Installing dependencies...
+#89 1.065 Get:1 https://deb.nodesource.com/node_22.x nodistro InRelease [12.1 kB]
+#89 1.408 Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+#89 1.627 Get:3 https://deb.nodesource.com/node_22.x nodistro/main amd64 Packages [9970 B]
+#89 1.681 Get:4 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#89 2.293 Get:5 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [2081 kB]
+#89 2.453 Get:6 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [48.4 kB]
+#89 2.457 Get:7 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1511 kB]
+#89 2.578 Get:8 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [3683 kB]
+#89 2.887 Get:9 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+#89 3.231 Get:10 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+#89 3.325 Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+#89 3.446 Get:12 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#89 3.470 Get:13 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+#89 4.917 Get:14 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+#89 4.925 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2154 kB]
+#89 5.084 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [54.6 kB]
+#89 5.087 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [4013 kB]
+#89 5.316 Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [2508 kB]
+#89 5.500 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [671 B]
+#89 5.500 Get:20 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+#89 5.504 Get:21 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [35.9 kB]
+#89 5.814 Fetched 38.4 MB in 5s (7909 kB/s)
+#89 5.814 Reading package lists...
+#89 6.491 Reading package lists...
+#89 7.174 Building dependency tree...
+#89 7.321 Reading state information...
+#89 7.488 libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+#89 7.488 libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+#89 7.488 libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+#89 7.488 libcairo2 is already the newest version (1.18.0-3build1).
+#89 7.488 libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.1).
+#89 7.488 libnspr4 is already the newest version (2:4.35-1.1build1).
+#89 7.488 libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+#89 7.488 libx11-6 is already the newest version (2:1.8.7-1build1).
+#89 7.488 libxcb1 is already the newest version (1.15-1ubuntu2).
+#89 7.488 libxcomposite1 is already the newest version (1:0.4.5-1build3).
+#89 7.488 libxdamage1 is already the newest version (1:1.1.6-1build1).
+#89 7.488 libxext6 is already the newest version (2:1.3.4-1build2).
+#89 7.488 libxfixes3 is already the newest version (1:6.0.0-2build1).
+#89 7.488 libxkbcommon0 is already the newest version (1.6.0-1build1).
+#89 7.488 libxrandr2 is already the newest version (2:1.5.2-2build1).
+#89 7.488 fonts-unifont is already the newest version (1:15.1.01-1build1).
+#89 7.488 libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+#89 7.488 xfonts-cyrillic is already the newest version (1:1.0.5+nmu1).
+#89 7.488 xfonts-scalable is already the newest version (1:1.0.3-1.3).
+#89 7.488 fonts-liberation is already the newest version (1:2.1.5-3).
+#89 7.488 fonts-ipafont-gothic is already the newest version (00303-21ubuntu1).
+#89 7.488 fonts-wqy-zenhei is already the newest version (0.9.45-8).
+#89 7.488 fonts-tlwg-loma-otf is already the newest version (1:0.7.3-1).
+#89 7.488 fonts-freefont-ttf is already the newest version (20211204+svn4273-2).
+#89 7.488 The following packages were automatically installed and are no longer required:
+#89 7.489   libdrm-nouveau2 libdrm-radeon1 libglapi-mesa libllvm17t64 libxcb-dri2-0
+#89 7.489 Use 'apt autoremove' to remove them.
+#89 7.490 The following additional packages will be installed:
+#89 7.490   libasound2-data libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm-nouveau2
+#89 7.492   libdrm-radeon1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 libllvm20
+#89 7.493   mesa-libgallium xserver-common
+#89 7.496 Suggested packages:
+#89 7.496   alsa-utils libasound2-plugins cups-common low-memory-monitor
+#89 7.496 Recommended packages:
+#89 7.496   alsa-ucm-conf alsa-topology-conf libglib2.0-data xdg-user-dirs xfonts-base
+#89 7.535 The following NEW packages will be installed:
+#89 7.536   libllvm20 mesa-libgallium
+#89 7.537 The following packages will be upgraded:
+#89 7.537   fonts-noto-color-emoji libasound2-data libasound2t64 libcups2t64
+#89 7.537   libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm-nouveau2 libdrm-radeon1
+#89 7.537   libdrm2 libegl-mesa0 libfreetype6 libgbm1 libgl1-mesa-dri libglib2.0-0t64
+#89 7.538   libglx-mesa0 libnss3 xserver-common xvfb
+#89 7.594 19 upgraded, 2 newly installed, 0 to remove and 140 not upgraded.
+#89 7.594 Need to get 56.6 MB of archives.
+#89 7.594 After this operation, 154 MB of additional disk space will be used.
+#89 7.594 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libglib2.0-0t64 amd64 2.80.0-6ubuntu3.8 [1545 kB]
+#89 7.679 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdrm-common all 2.4.125-1ubuntu0.1~24.04.1 [9174 B]
+#89 7.686 Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdrm2 amd64 2.4.125-1ubuntu0.1~24.04.1 [41.3 kB]
+#89 7.693 Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 fonts-noto-color-emoji all 2.047-0ubuntu0.24.04.1 [9764 kB]
+#89 8.375 Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.2 [398 kB]
+#89 8.402 Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.2 [21.3 kB]
+#89 8.404 Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.9 [273 kB]
+#89 8.419 Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdrm-amdgpu1 amd64 2.4.125-1ubuntu0.1~24.04.1 [21.4 kB]
+#89 8.420 Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdrm-intel1 amd64 2.4.125-1ubuntu0.1~24.04.1 [63.8 kB]
+#89 8.423 Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdrm-nouveau2 amd64 2.4.125-1ubuntu0.1~24.04.1 [17.7 kB]
+#89 8.423 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdrm-radeon1 amd64 2.4.125-1ubuntu0.1~24.04.1 [20.8 kB]
+#89 8.425 Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libllvm20 amd64 1:20.1.2-0ubuntu1~24.04.2 [30.6 MB]
+#89 10.58 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 mesa-libgallium amd64 25.2.8-0ubuntu0.24.04.1 [10.8 MB]
+#89 11.37 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libegl-mesa0 amd64 25.2.8-0ubuntu0.24.04.1 [117 kB]
+#89 11.38 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgbm1 amd64 25.2.8-0ubuntu0.24.04.1 [34.2 kB]
+#89 11.38 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libfreetype6 amd64 2.13.2+dfsg-1ubuntu0.1 [402 kB]
+#89 11.41 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgl1-mesa-dri amd64 25.2.8-0ubuntu0.24.04.1 [37.9 kB]
+#89 11.41 Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libglx-mesa0 amd64 25.2.8-0ubuntu0.24.04.1 [110 kB]
+#89 11.42 Get:19 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libnss3 amd64 2:3.98-1ubuntu0.1 [1445 kB]
+#89 11.53 Get:20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 xserver-common all 2:21.1.12-1ubuntu1.5 [34.6 kB]
+#89 11.54 Get:21 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 xvfb amd64 2:21.1.12-1ubuntu1.5 [877 kB]
+#89 11.80 debconf: delaying package configuration, since apt-utils is not installed
+#89 11.83 Fetched 56.6 MB in 4s (13.9 MB/s)
+#89 11.88 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 34990 files and directories currently installed.)
+#89 12.00 Preparing to unpack .../00-libglib2.0-0t64_2.80.0-6ubuntu3.8_amd64.deb ...
+#89 12.04 Unpacking libglib2.0-0t64:amd64 (2.80.0-6ubuntu3.8) over (2.80.0-6ubuntu3.2) ...
+#89 12.16 Preparing to unpack .../01-libdrm-common_2.4.125-1ubuntu0.1~24.04.1_all.deb ...
+#89 12.18 Unpacking libdrm-common (2.4.125-1ubuntu0.1~24.04.1) over (2.4.120-2build1) ...
+#89 12.24 Preparing to unpack .../02-libdrm2_2.4.125-1ubuntu0.1~24.04.1_amd64.deb ...
+#89 12.26 Unpacking libdrm2:amd64 (2.4.125-1ubuntu0.1~24.04.1) over (2.4.120-2build1) ...
+#89 12.32 Preparing to unpack .../03-fonts-noto-color-emoji_2.047-0ubuntu0.24.04.1_all.deb ...
+#89 12.34 Unpacking fonts-noto-color-emoji (2.047-0ubuntu0.24.04.1) over (2.042-1) ...
+#89 12.49 Preparing to unpack .../04-libasound2t64_1.2.11-1ubuntu0.2_amd64.deb ...
+#89 12.50 Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.2) over (1.2.11-1build2) ...
+#89 12.57 Preparing to unpack .../05-libasound2-data_1.2.11-1ubuntu0.2_all.deb ...
+#89 12.59 Unpacking libasound2-data (1.2.11-1ubuntu0.2) over (1.2.11-1build2) ...
+#89 12.92 Preparing to unpack .../06-libcups2t64_2.4.7-1.2ubuntu7.9_amd64.deb ...
+#89 12.93 Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.9) over (2.4.7-1.2ubuntu7.3) ...
+#89 13.01 Preparing to unpack .../07-libdrm-amdgpu1_2.4.125-1ubuntu0.1~24.04.1_amd64.deb ...
+#89 13.03 Unpacking libdrm-amdgpu1:amd64 (2.4.125-1ubuntu0.1~24.04.1) over (2.4.120-2build1) ...
+#89 13.10 Preparing to unpack .../08-libdrm-intel1_2.4.125-1ubuntu0.1~24.04.1_amd64.deb ...
+#89 13.12 Unpacking libdrm-intel1:amd64 (2.4.125-1ubuntu0.1~24.04.1) over (2.4.120-2build1) ...
+#89 13.17 Preparing to unpack .../09-libdrm-nouveau2_2.4.125-1ubuntu0.1~24.04.1_amd64.deb ...
+#89 13.19 Unpacking libdrm-nouveau2:amd64 (2.4.125-1ubuntu0.1~24.04.1) over (2.4.120-2build1) ...
+#89 13.24 Preparing to unpack .../10-libdrm-radeon1_2.4.125-1ubuntu0.1~24.04.1_amd64.deb ...
+#89 13.26 Unpacking libdrm-radeon1:amd64 (2.4.125-1ubuntu0.1~24.04.1) over (2.4.120-2build1) ...
+#89 13.32 Selecting previously unselected package libllvm20:amd64.
+#89 13.33 Preparing to unpack .../11-libllvm20_1%3a20.1.2-0ubuntu1~24.04.2_amd64.deb ...
+#89 13.34 Unpacking libllvm20:amd64 (1:20.1.2-0ubuntu1~24.04.2) ...
+#89 13.81 Selecting previously unselected package mesa-libgallium:amd64.
+#89 13.81 Preparing to unpack .../12-mesa-libgallium_25.2.8-0ubuntu0.24.04.1_amd64.deb ...
+#89 13.82 Unpacking mesa-libgallium:amd64 (25.2.8-0ubuntu0.24.04.1) ...
+#89 13.99 Preparing to unpack .../13-libegl-mesa0_25.2.8-0ubuntu0.24.04.1_amd64.deb ...
+#89 14.00 Unpacking libegl-mesa0:amd64 (25.2.8-0ubuntu0.24.04.1) over (24.0.9-0ubuntu0.2) ...
+#89 14.07 Preparing to unpack .../14-libgbm1_25.2.8-0ubuntu0.24.04.1_amd64.deb ...
+#89 14.09 Unpacking libgbm1:amd64 (25.2.8-0ubuntu0.24.04.1) over (24.0.9-0ubuntu0.2) ...
+#89 14.17 Preparing to unpack .../15-libfreetype6_2.13.2+dfsg-1ubuntu0.1_amd64.deb ...
+#89 14.18 Unpacking libfreetype6:amd64 (2.13.2+dfsg-1ubuntu0.1) over (2.13.2+dfsg-1build3) ...
+#89 14.25 Preparing to unpack .../16-libgl1-mesa-dri_25.2.8-0ubuntu0.24.04.1_amd64.deb ...
+#89 14.28 Unpacking libgl1-mesa-dri:amd64 (25.2.8-0ubuntu0.24.04.1) over (24.0.9-0ubuntu0.2) ...
+#89 14.89 Preparing to unpack .../17-libglx-mesa0_25.2.8-0ubuntu0.24.04.1_amd64.deb ...
+#89 14.91 Unpacking libglx-mesa0:amd64 (25.2.8-0ubuntu0.24.04.1) over (24.0.9-0ubuntu0.2) ...
+#89 14.97 Preparing to unpack .../18-libnss3_2%3a3.98-1ubuntu0.1_amd64.deb ...
+#89 14.99 Unpacking libnss3:amd64 (2:3.98-1ubuntu0.1) over (2:3.98-1build1) ...
+#89 15.12 Preparing to unpack .../19-xserver-common_2%3a21.1.12-1ubuntu1.5_all.deb ...
+#89 15.13 Unpacking xserver-common (2:21.1.12-1ubuntu1.5) over (2:21.1.12-1ubuntu1.1) ...
+#89 15.19 Preparing to unpack .../20-xvfb_2%3a21.1.12-1ubuntu1.5_amd64.deb ...
+#89 15.21 Unpacking xvfb (2:21.1.12-1ubuntu1.5) over (2:21.1.12-1ubuntu1.1) ...
+#89 15.29 Setting up fonts-noto-color-emoji (2.047-0ubuntu0.24.04.1) ...
+#89 15.30 Setting up libnss3:amd64 (2:3.98-1ubuntu0.1) ...
+#89 15.32 Setting up libasound2-data (1.2.11-1ubuntu0.2) ...
+#89 15.33 Setting up libglib2.0-0t64:amd64 (2.80.0-6ubuntu3.8) ...
+#89 15.43 Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.2) ...
+#89 15.44 Setting up libfreetype6:amd64 (2.13.2+dfsg-1ubuntu0.1) ...
+#89 15.46 Setting up libllvm20:amd64 (1:20.1.2-0ubuntu1~24.04.2) ...
+#89 15.47 Setting up xserver-common (2:21.1.12-1ubuntu1.5) ...
+#89 15.49 Setting up libdrm-common (2.4.125-1ubuntu0.1~24.04.1) ...
+#89 15.50 Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.9) ...
+#89 15.52 Setting up xvfb (2:21.1.12-1ubuntu1.5) ...
+#89 15.54 Setting up libdrm2:amd64 (2.4.125-1ubuntu0.1~24.04.1) ...
+#89 15.56 Setting up libdrm-amdgpu1:amd64 (2.4.125-1ubuntu0.1~24.04.1) ...
+#89 15.57 Setting up libdrm-nouveau2:amd64 (2.4.125-1ubuntu0.1~24.04.1) ...
+#89 15.59 Setting up libdrm-radeon1:amd64 (2.4.125-1ubuntu0.1~24.04.1) ...
+#89 15.61 Setting up libdrm-intel1:amd64 (2.4.125-1ubuntu0.1~24.04.1) ...
+#89 15.63 Setting up mesa-libgallium:amd64 (25.2.8-0ubuntu0.24.04.1) ...
+#89 15.65 Setting up libgbm1:amd64 (25.2.8-0ubuntu0.24.04.1) ...
+#89 15.67 Setting up libgl1-mesa-dri:amd64 (25.2.8-0ubuntu0.24.04.1) ...
+#89 15.69 Setting up libegl-mesa0:amd64 (25.2.8-0ubuntu0.24.04.1) ...
+#89 15.71 Setting up libglx-mesa0:amd64 (25.2.8-0ubuntu0.24.04.1) ...
+#89 15.73 Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+#89 15.82 Processing triggers for libc-bin (2.39-0ubuntu8.3) ...
+#89 16.33 Removing unused browser at /ms-playwright/chromium-1148
+#89 16.33 Removing unused browser at /ms-playwright/chromium_headless_shell-1148
+#89 16.33 Removing unused browser at /ms-playwright/ffmpeg-1010
+#89 16.33 Removing unused browser at /ms-playwright/firefox-1466
+#89 16.33 Removing unused browser at /ms-playwright/webkit-2104
+#89 16.36 Downloading Chrome for Testing 148.0.7778.96 (playwright chromium v1223) from https://cdn.playwright.dev/builds/cft/148.0.7778.96/linux64/chrome-linux64.zip
+#89 17.88 |                                                                                |   0% of 175.4 MiB
+#89 20.96 |■■■■■■■■                                                                        |  10% of 175.4 MiB
+#89 22.29 |■■■■■■■■■■■■■■■■                                                                |  20% of 175.4 MiB
+#89 23.53 |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 175.4 MiB
+#89 24.69 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 175.4 MiB
+#89 25.97 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 175.4 MiB
+#89 27.31 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 175.4 MiB
+#89 28.66 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 175.4 MiB
+#89 30.03 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 175.4 MiB
+#89 31.40 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 175.4 MiB
+#89 32.69 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 175.4 MiB
+#89 35.85 Chrome for Testing 148.0.7778.96 (playwright chromium v1223) downloaded to /ms-playwright/chromium-1223
+#89 35.86 Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+#89 37.18 |                                                                                |   0% of 2.3 MiB
+#89 37.20 |■■■■■■■■                                                                        |  10% of 2.3 MiB
+#89 37.22 |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+#89 37.22 |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+#89 37.23 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+#89 37.23 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+#89 37.25 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+#89 37.27 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+#89 37.28 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+#89 37.30 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+#89 37.32 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+#89 37.37 FFmpeg (playwright ffmpeg v1011) downloaded to /ms-playwright/ffmpeg-1011
+#89 37.37 Downloading Chrome Headless Shell 148.0.7778.96 (playwright chromium-headless-shell v1223) from https://cdn.playwright.dev/builds/cft/148.0.7778.96/linux64/chrome-headless-shell-linux64.zip
+#89 38.80 |                                                                                |   0% of 113.2 MiB
+#89 41.52 |■■■■■■■■                                                                        |  10% of 113.2 MiB
+#89 42.39 |■■■■■■■■■■■■■■■■                                                                |  20% of 113.2 MiB
+#89 43.26 |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 113.2 MiB
+#89 44.12 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 113.2 MiB
+#89 45.00 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 113.2 MiB
+#89 45.88 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 113.2 MiB
+#89 46.73 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 113.2 MiB
+#89 47.57 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 113.2 MiB
+#89 48.43 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 113.2 MiB
+#89 49.31 |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 113.2 MiB
+#89 51.50 Chrome Headless Shell 148.0.7778.96 (playwright chromium-headless-shell v1223) downloaded to /ms-playwright/chromium_headless_shell-1223
+#89 51.51 npm notice
+#89 51.51 npm notice New major version of npm available! 10.9.0 -> 11.16.0
+#89 51.51 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.16.0
+#89 51.51 npm notice To update run: npm install -g npm@11.16.0
+#89 51.51 npm notice
+#89 DONE 51.8s
+
+#90 [mcp-browser] exporting to image
+#90 exporting layers
+#90 exporting layers 25.1s done
+#90 exporting manifest sha256:1bd65e5ce8047f285878d87ae3de6b2fbd3526b3d459fc4fe6ec2da7e7fb75e1 0.0s done
+#90 exporting config sha256:165a07cdbc3582b295a5feb4056986c77bd54e9d778d469cf1b5bd933033774b 0.0s done
+#90 exporting attestation manifest sha256:c1756d8657ada442f55c5f2a92691d026a5cb3d1504ce62dcc05905305310f95
+#90 exporting attestation manifest sha256:c1756d8657ada442f55c5f2a92691d026a5cb3d1504ce62dcc05905305310f95 0.2s done
+#90 exporting manifest list sha256:390c59deb2418cf95b34d2fae66a7bea269127d451b1dac122f67bf09825ab29
+#90 exporting manifest list sha256:390c59deb2418cf95b34d2fae66a7bea269127d451b1dac122f67bf09825ab29 0.1s done
+#90 naming to docker.io/library/mcp-tools-hub-mcp-browser:latest
+#90 naming to docker.io/library/mcp-tools-hub-mcp-browser:latest 0.0s done
+#90 unpacking to docker.io/library/mcp-tools-hub-mcp-browser:latest
+#90 unpacking to docker.io/library/mcp-tools-hub-mcp-browser:latest 7.3s done
+#90 DONE 32.9s
+
+#91 [mcp-browser] resolving provenance for metadata file
+#91 DONE 0.1s
+ Image mcp-tools-hub-mcp-pptx Built 
+ Image mcp-tools-hub-nginx Built 
+ Image mcp-tools-hub-mcp-database Built 
+ Image mcp-tools-hub-mcp-excel Built 
+ Image mcp-tools-hub-mcp-browser Built 
+ Image mcp-tools-hub-web Built 
+ Image mcp-tools-hub-mcp-pdf Built 

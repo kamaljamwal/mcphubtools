@@ -1,0 +1,184 @@
+version: '3.9'
+
+networks:
+  mcp-hub:
+    driver: bridge
+
+volumes:
+  uploads:
+  outputs:
+  postgres-data:
+
+services:
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on: [web]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  web:
+    build: ./apps/web
+    environment:
+      # Anthropic
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      # AWS Bedrock / S3
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      # Google Gemini
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      # Ollama
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      # MCP servers — original
+      - MCP_EXCEL_URL=http://mcp-excel:8001
+      - MCP_PPTX_URL=http://mcp-pptx:8002
+      - MCP_DATABASE_URL=http://mcp-database:8003
+      - MCP_BROWSER_URL=http://mcp-browser:8004
+      - MCP_PDF_URL=http://mcp-pdf:8005
+      # MCP servers — new
+      - MCP_CHART_URL=http://mcp-chart:8006
+      - MCP_HTTP_CLIENT_URL=http://mcp-http-client:8007
+      - MCP_CODE_URL=http://mcp-code-interpreter:8008
+      - MCP_VECTOR_URL=http://mcp-vector-search:8009
+      - MCP_S3_URL=http://mcp-s3:8010
+      - MCP_FLOW_URL=http://mcp-flow-diagram:8011
+      # Storage
+      - UPLOADS_DIR=/uploads
+      - OUTPUTS_DIR=/outputs
+    volumes:
+      - uploads:/uploads
+      - outputs:/outputs
+    networks: [mcp-hub]
+    depends_on:
+      - mcp-excel
+      - mcp-pptx
+      - mcp-database
+      - mcp-browser
+      - mcp-pdf
+      - mcp-chart
+      - mcp-http-client
+      - mcp-code-interpreter
+      - mcp-vector-search
+      - mcp-s3
+      - mcp-flow-diagram
+    restart: unless-stopped
+
+  # ── Original MCP servers ──────────────────────────────────
+  mcp-excel:
+    build: ./apps/mcp-servers/excel
+    environment: [PORT=8001, UPLOADS_DIR=/uploads, OUTPUTS_DIR=/outputs]
+    volumes: [uploads:/uploads, outputs:/outputs]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-pptx:
+    build: ./apps/mcp-servers/pptx
+    environment: [PORT=8002, UPLOADS_DIR=/uploads, OUTPUTS_DIR=/outputs]
+    volumes: [uploads:/uploads, outputs:/outputs]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-database:
+    build: ./apps/mcp-servers/database
+    environment:
+      - PORT=8003
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/mcphub
+      - UPLOADS_DIR=/uploads
+    volumes: [uploads:/uploads]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-browser:
+    build: ./apps/mcp-servers/browser
+    environment: [PORT=8004, OUTPUTS_DIR=/outputs]
+    volumes: [outputs:/outputs]
+    cap_add: [SYS_ADMIN]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-pdf:
+    build: ./apps/mcp-servers/pdf
+    environment: [PORT=8005, UPLOADS_DIR=/uploads, OUTPUTS_DIR=/outputs]
+    volumes: [uploads:/uploads, outputs:/outputs]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  # ── New MCP servers ───────────────────────────────────────
+  mcp-chart:
+    build: ./apps/mcp-servers/chart
+    environment: [PORT=8006, OUTPUTS_DIR=/outputs]
+    volumes: [outputs:/outputs]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-http-client:
+    build: ./apps/mcp-servers/http-client
+    environment: [PORT=8007]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-code-interpreter:
+    build: ./apps/mcp-servers/code-interpreter
+    environment: [PORT=8008, OUTPUTS_DIR=/outputs, UPLOADS_DIR=/uploads]
+    volumes: [uploads:/uploads, outputs:/outputs]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-vector-search:
+    build: ./apps/mcp-servers/vector-search
+    environment:
+      - PORT=8009
+      - UPLOADS_DIR=/uploads
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - EMBED_MODEL=${EMBED_MODEL:-nomic-embed-text}
+    volumes: [uploads:/uploads]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-s3:
+    build: ./apps/mcp-servers/s3
+    environment:
+      - PORT=8010
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - S3_BUCKET=${S3_BUCKET:-}
+      - S3_ENDPOINT=${S3_ENDPOINT:-}
+      - UPLOADS_DIR=/uploads
+      - OUTPUTS_DIR=/outputs
+    volumes: [uploads:/uploads, outputs:/outputs]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  mcp-flow-diagram:
+    build: ./apps/mcp-servers/flow-diagram
+    environment: [PORT=8011, OUTPUTS_DIR=/outputs]
+    volumes: [outputs:/outputs]
+    networks: [mcp-hub]
+    restart: unless-stopped
+
+  # ── Infrastructure ────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=mcphub
+      - POSTGRES_USER=postgres
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    networks: [mcp-hub]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    networks: [mcp-hub]
+    restart: unless-stopped
